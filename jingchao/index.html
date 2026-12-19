@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#eef5ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="镜潮" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="镜潮·回潮录：竖屏轮回成长游戏。未定之器、余响之心、贪食之匣三件固定装配，七座镜岛，回潮轮回。" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
+  <title>镜潮 · 回潮录</title>
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="bg"></div>
+    <div id="view" aria-live="polite"></div>
+    <div id="overlay"></div>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <!-- 数据层（与逻辑分离，改这里即可改内容与平衡） -->
+  <script src="data/config.js"></script>
+  <script src="data/difficulties.js"></script>
+  <script src="data/modules.js"></script>
+  <script src="data/cards.js"></script>
+  <script src="data/companions.js"></script>
+  <script src="data/islands.js"></script>
+  <script src="data/events.js"></script>
+  <script src="data/originStory.js"></script>
+  <script src="data/endings.js"></script>
+  <script src="data/fates.js"></script>
+  <script src="data/islandLife.js"></script>
+  <script src="data/portraits.js"></script>
+  <script src="data/islandPlaces.js"></script>
+  <script src="data/islandArt.js"></script>
+  <!-- 逻辑层 -->
+  <script src="js/engine.js"></script>
+  <script src="js/battle.js"></script>
+  <!-- 界面层 -->
+  <script src="js/ui.js"></script>
+  <script>
+    // PWA：离线缓存（http/https 下生效；file:// 直接打开时静默跳过）
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>镜潮·回潮录 v8 · 改版预览</title>
+<style>
+  :root { --bg:#eef5ff; --card:#ffffff; --line:rgba(47,111,228,.18); --blue:#2f6fe4; --blue-d:#1f5fd6; --ink:#18294a; --muted:#63789c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(1100px 520px at 50% -8%, #ffffff, #e9f3ff 62%); color: var(--ink); font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 34px 20px 70px; }
+  header { text-align:center; margin-bottom: 24px; }
+  header h1 { font-size: 30px; letter-spacing: .14em; font-weight: 700; color: var(--blue-d); margin: 0 0 8px; }
+  header p { color: var(--muted); font-size: 13.5px; margin: 4px 0; line-height: 1.75; }
+  .stats { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
+  .stat { border:1px solid var(--line); border-radius:999px; padding:5px 14px; font-size:12.5px; color:var(--muted); background:rgba(255,255,255,.75); }
+  .stat b { color: var(--blue-d); font-weight:600; }
+  .ok { color:#2f9e6c; }
+  h2 { font-size: 17px; letter-spacing:.08em; color: var(--blue-d); margin: 34px 0 6px; display:flex; align-items:center; gap:10px; font-weight:700; }
+  h2 span.no { display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; border:1.5px solid var(--blue); color:var(--blue-d); font-size:12px; font-family:system-ui; background:#fff; }
+  h2 small { color: var(--muted); font-weight:400; font-size:12px; letter-spacing:.02em; margin-left:6px; }
+  .desc { color: var(--muted); font-size:13px; line-height:1.85; margin: 0 0 14px; }
+  .desc b { color: var(--ink); font-weight:600; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 16px; }
+  .shot { background: var(--card); border:1px solid var(--line); border-radius: 14px; overflow:hidden; display:flex; flex-direction:column; box-shadow: 0 6px 18px -12px rgba(31,95,214,.35); }
+  .shot img { display:block; width:100%; height:auto; cursor: zoom-in; }
+  .shot .cap { padding: 8px 11px 10px; font-size: 12px; line-height:1.55; color: var(--ink); border-top: 1px solid rgba(47,111,228,.08); }
+  .shot .cap small { display:block; color: var(--muted); font-size: 10.5px; margin-top: 2px; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin: 0 0 12px; }
+  .chip { font-size:12px; padding:4px 11px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--blue-d); }
+  #lb { position: fixed; inset: 0; background: rgba(16,40,84,.9); display:none; align-items:center; justify-content:center; z-index: 99; cursor: zoom-out; padding: 20px; }
+  #lb.on { display:flex; }
+  #lb img { max-height: 94vh; max-width: 94vw; border-radius: 12px; border: 2px solid #fff; }
+  footer { margin-top: 40px; text-align:center; color: var(--muted); font-size: 12px; line-height: 1.9; }
+  code { background: rgba(47,111,228,.08); padding: 1px 6px; border-radius: 4px; font-size: 11.5px; color: var(--blue-d); }
+  .swatch { display:flex; height: 46px; border-radius: 12px; overflow:hidden; border:1px solid var(--line); margin: 0 0 12px; }
+  .swatch i { display:grid; place-items:center; font-style:normal; font-size:11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>镜潮 · 回潮录 v8</h1>
+    <p>五档难度「简易 / 困难 / 高难 / 死斗 / 绝本」+ 机遇卡 · 蓝白主题 · 阿里巴巴普惠体 · 岛图 · 人物卡 / 头像 / 交互表情</p>
+    <div class="stats">
+      <span class="stat"><b>tests/e2e.js</b> <span class="ok">0 报错</span> · 125 张流程截图</span>
+      <span class="stat"><b>tests/sim.js</b> <span class="ok">通过</span>（含难度断言）</span>
+      <span class="stat"><b>tests/balance.js</b> <span class="ok">三系 100% + 五档难度对比</span></span>
+      <span class="stat">本地试玩 <b>http://localhost:8089/index.html</b></span>
+    </div>
+  </header>
+
+
+  <h2><span class="no">★</span>v8 新增：五档难度 + 机遇 <small>简易 / 困难 / 高难 / 死斗 / 绝本</small></h2>
+  <p class="desc">入世时五选一。<b>越往后敌人越强</b>（潮像/野怪气血 ×0.78 → ×1.0 → ×1.55 → ×2.45 → ×3.0，力道 ×0.78 → ×1.9）；<b>但机遇、模组、天赋也越多</b>：天赋 2→6 选 1、命签 2→4 张、开局碎片 0→3 枚、碎片升品与掉率提升、潮像模组品质提高、每次时间流逝触发「机遇」（概率 30%→100%，档位 1→4，奖励倍率 ×0.85→×1.9）。基准「困难」= 1.0，与旧版数值一致。</p>
+  <div class="grid">
+    <div class="shot"><img src="镜潮_截图/02-create.png"><div class="cap">创世页：难度 · 五选一（默认困难）+ 详情面板<small>02-create</small></div></div>
+    <div class="shot"><img src="镜潮_截图/02b-create-extreme.png"><div class="cap">切到「绝本」：气血 ×3 · 力道 ×1.9 · 天赋 6 选 1 · 命签 4 张 · 开局碎片 +3<small>02b-create-extreme</small></div></div>
+    <div class="shot"><img src="镜潮_截图/13b-opportunity.png"><div class="cap">时间流逝后的「机遇」卡（难度困难 · 小确幸 · 1 档）<small>13b-opportunity</small></div></div>
+    <div class="shot"><img src="镜潮_截图/15-sea-adult.png"><div class="cap">镜海主角卡新增「难度 · 困难」标签<small>15-sea-adult</small></div></div>
+  </div>
+
+  <h2><span class="no">1</span>蓝 30% / 白 70% 新主题 + 阿里巴巴普惠体 <small>全站换肤 · 自托管子集字体</small></h2>
+  <div class="swatch">
+    <i style="flex:7;background:#ffffff;color:#63789c;">白 70% · 页面/面板/卡片</i>
+    <i style="flex:2;background:#2f6fe4;color:#fff;">主色蓝</i>
+    <i style="flex:1;background:#18294a;color:#fff;">深蓝墨</i>
+  </div>
+  <p class="desc">白底 + 深蓝墨文字 + 蓝主色；标题/结局的水墨底图提亮成蓝白水墨；六岛主色统一成蓝系色阶；<b>阿里巴巴普惠体 3.0</b>（55 Regular + 85 Bold，子集化各约 290KB，随 PWA 离线缓存）。</p>
+  <div class="grid">
+    <div class="shot"><img src="镜潮_截图/01-title.png"><div class="cap">标题页：蓝白水墨 + 普惠体<small>01-title</small></div></div>
+    <div class="shot"><img src="镜潮_截图/15-sea-adult.png"><div class="cap">镜海：白卡片 + 蓝色岛名/标签 + 主角头像<small>15-sea-adult</small></div></div>
+    <div class="shot"><img src="镜潮_截图/03-create-selected.png"><div class="cap">创世页：属性已改名（力量 / 体魄 / 迅捷）<small>03-create-selected</small></div></div>
+    <div class="shot"><img src="镜潮_截图/36-boss-battle.png"><div class="cap">牌组战斗：浅蓝舞台 + 蓝白牌面<small>36-boss-battle</small></div></div>
+    <div class="shot"><img src="镜潮_截图/33-mob-battle.png"><div class="cap">地洞战斗：攻击/技能/能力统一蓝系<small>33-mob-battle</small></div></div>
+    <div class="shot"><img src="镜潮_截图/45-true-battle.png"><div class="cap">真终战：守衡人 970/970<small>45-true-battle</small></div></div>
+    <div class="shot"><img src="镜潮_截图/46-true-ending.png"><div class="cap">真结局「不再重来」<small>46-true-ending</small></div></div>
+    <div class="shot"><img src="镜潮_截图/48-reinc.png"><div class="cap">回潮页<small>48-reinc</small></div></div>
+  </div>
+
+  <h2><span class="no">2</span>时间流逝慢一倍 · 事件触发翻倍 <small>阶段回合 ×2 · 每次时间流逝连续 2 个事件</small></h2>
+  <p class="desc">幼/少/成/晚回合数 2/2/4/2 → <b>4/4/8/4</b>，每一格只老一半的岁数；点「让时间流逝」会连续抽 <b>2 个事件</b>（角标「事件 1 / 2」→「事件 2 / 2」），两个都选完才推进时间。</p>
+  <div class="grid">
+    <div class="shot"><img src="镜潮_截图/12-event.png"><div class="cap">事件 1 / 2<small>12-event</small></div></div>
+    <div class="shot"><img src="镜潮_截图/13-event-result.png"><div class="cap">选项结果<small>13-event-result</small></div></div>
+    <div class="shot"><img src="镜潮_截图/12b-event-second.png"><div class="cap">紧接着的事件 2 / 2<small>12b-event-second</small></div></div>
+    <div class="shot"><img src="镜潮_截图/14-growth.png"><div class="cap">两个事件后才结算成长新阶段<small>14-growth</small></div></div>
+  </div>
+
+  <h2><span class="no">3</span>属性改名 <small>勇猛→力量 · 体质→体魄 · 灵巧→迅捷</small></h2>
+  <div class="chips"><span class="chip">力量（brave）</span><span class="chip">体魄（body）</span><span class="chip">迅捷（dex）</span><span class="chip">魅力 / 智力 / 家境 / 体力 不变</span></div>
+  <div class="grid">
+    <div class="shot"><img src="镜潮_截图/06-char-attr.png"><div class="cap">角色页属性面板<small>06-char-attr</small></div></div>
+    <div class="shot"><img src="镜潮_截图/49-create-unlocked.png"><div class="cap">六岛出身选择页的 mini 属性<small>49-create-unlocked</small></div></div>
+  </div>
+
+  <h2><span class="no">4</span>每座岛都有一张海图 <small>400×520 岛图 · 图钉按地点坐标定位</small></h2>
+  <p class="desc">岛上右上角点「岛图」即可切换：海面渐变、经纬网、海浪、岛形浅滩/等高线、岛名水印、罗盘、题头、比例尺、渡口与虚线航线；图钉带<b>编号 + 字印 + 地名</b>，<b>已踏足填蓝</b>，点图钉直接进地点。</p>
+  <div class="grid">
+    <div class="shot"><img src="镜潮_截图/16b-hub-map-yongzhou.png"><div class="cap">永昼岛岛图（7 个地点）<small>16b-hub-map-yongzhou</small></div></div>
+    <div class="shot"><img src="镜潮_截图/g-map-huiyin.png"><div class="cap">回音岛岛图<small>g-map-huiyin</small></div></div>
+    <div class="shot"><img src="镜潮_截图/g-map-daoxuan.png"><div class="cap">倒悬岛岛图<small>g-map-daoxuan</small></div></div>
+    <div class="shot"><img src="镜潮_截图/g-map-zhiyue.png"><div class="cap">纸月岛岛图<small>g-map-zhiyue</small></div></div>
+    <div class="shot"><img src="镜潮_截图/g-map-tingfeng.png"><div class="cap">停风港岛图<small>g-map-tingfeng</small></div></div>
+    <div class="shot"><img src="镜潮_截图/g-map-yiwang.png"><div class="cap">遗忘岛岛图<small>g-map-yiwang</small></div></div>
+    <div class="shot"><img src="镜潮_截图/v7-hub-map-visited.png"><div class="cap">已踏足 1 / 7：第 1 个图钉填蓝<small>v7-hub-map-visited</small></div></div>
+  </div>
+
+  <h2><span class="no">5</span>人物卡 · 头像 · 交互表情 <small>43 位角色各有 SVG 头像，8 种表情，6 种互动</small></h2>
+  <p class="desc">头像出现在：岛上场景的 NPC 热点、对话弹层与结果、人物页伙伴卡与「岛上的人」、主角卡、战斗玩家位。人物卡可点「夸一句 / 逗一下 / 道个歉 / 吓一跳 / 惹生气 / 出个谜」即时换表情、弹气泡、换台词。</p>
+  <div class="grid">
+    <div class="shot"><img src="镜潮_截图/17-place-tower.png"><div class="cap">场景热点：NPC 热点是头像圆钉<small>17-place-tower</small></div></div>
+    <div class="shot"><img src="镜潮_截图/20-dialogue.png"><div class="cap">对话弹层：头像 + 身份 + 看人物卡<small>20-dialogue</small></div></div>
+    <div class="shot"><img src="镜潮_截图/21-dialogue-reply.png"><div class="cap">打听结果：think 表情 + ? 气泡<small>21-dialogue-reply</small></div></div>
+    <div class="shot"><img src="镜潮_截图/21b-char-card.png"><div class="cap">人物卡：大头像 + 好感 + 互动按钮<small>21b-char-card</small></div></div>
+    <div class="shot"><img src="镜潮_截图/21c-char-card-react.png"><div class="cap">「逗一下」→ shy 表情 + 爱心气泡<small>21c-char-card-react</small></div></div>
+    <div class="shot"><img src="镜潮_截图/15c-hero-card-react.png"><div class="cap">主角人物卡：「夸一句」→ happy + ♪<small>15c-hero-card-react</small></div></div>
+    <div class="shot"><img src="镜潮_截图/42-local-dialogue-reply.png"><div class="cap">本地话：happy 表情 + 爱心气泡<small>42-local-dialogue-reply</small></div></div>
+    <div class="shot"><img src="镜潮_截图/10-people.png"><div class="cap">人物页：伙伴头像（好感变化表情）<small>10-people</small></div></div>
+    <div class="shot"><img src="镜潮_截图/v7-people-npcs.png"><div class="cap">人物页下方：岛上的人小卡<small>v7-people-npcs</small></div></div>
+    <div class="shot"><img src="镜潮_截图/v7-npc-card.png"><div class="cap">岛上人的人物卡（阿婆）<small>v7-npc-card</small></div></div>
+    <div class="shot"><img src="镜潮_截图/v7-npc-card-react.png"><div class="cap">「吓一跳」→ surprised + ! 气泡<small>v7-npc-card-react</small></div></div>
+    <div class="shot"><img src="镜潮_截图/v7-place-first.png"><div class="cap">回音岛钟楼：阿铃的头像热点<small>v7-place-first</small></div></div>
+  </div>
+
+  <h2><span class="no">6</span>其余流程照旧 <small>第二世随机投生 · 地洞 3 波 · 镜桥 · 镜心</small></h2>
+  <div class="grid">
+    <div class="shot"><img src="镜潮_截图/v7-create-random.png"><div class="cap">第二世随机投生：只亮被潮选中的岛<small>v7-create-random</small></div></div>
+    <div class="shot"><img src="镜潮_截图/v7-origin-opening.png"><div class="cap">岛出身序章弹层<small>v7-origin-opening</small></div></div>
+    <div class="shot"><img src="镜潮_截图/v7-dungeon-confirm.png"><div class="cap">地洞 3 波确认单<small>v7-dungeon-confirm</small></div></div>
+    <div class="shot"><img src="镜潮_截图/v7-wave-start.png"><div class="cap">波次切换：第 2 / 3 波 · 凶·偷灯油的灯蛾<small>v7-wave-start</small></div></div>
+    <div class="shot"><img src="镜潮_截图/43-sea-jingqiao.png"><div class="cap">六岛皆钉 + 六线索 → 镜桥可挑战<small>43-sea-jingqiao</small></div></div>
+    <div class="shot"><img src="镜潮_截图/44-jingxin-confirm.png"><div class="cap">镜心上岛确认<small>44-jingxin-confirm</small></div></div>
+  </div>
+
+  <footer>
+    本地试玩：<code>http://localhost:8089/index.html</code>（由 <code>python -m http.server 8089</code> 提供）<br>
+    全部 135 张截图在 <code>镜潮_截图/</code>；说明见 <code>jingchao/README.md</code> 与 <code>镜潮_游戏大纲_v8.md</code>（第十三节）。线上当前仍是 v6。
+  </footer>
+</div>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbimg" src="" alt=""></div>
+<script>
+  document.querySelectorAll('.shot img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      document.getElementById('lbimg').src = img.src;
+      document.getElementById('lb').classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>
