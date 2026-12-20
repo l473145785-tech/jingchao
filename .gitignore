@@ -14,3 +14,9 @@ jingchao/tests/shots/
 # 系统文件
 .DS_Store
 Thumbs.db
+
+# V9.1 独立工程 / 交接包 / 手机包 / 主美参考原图（源码在 v9.1 分支，原图与包留本地）
+jingchao-v9/
+镜潮-V9.1-交接包/
+镜潮-七界救世-V9.1-手机试玩包.zip
+v9_art_ref/
