@@ -1,0 +1,13 @@
+{
+  "name": "镜潮 · 七界救世",
+  "short_name": "镜潮",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#063b46",
+  "theme_color": "#0a454e",
+  "icons": [
+    { "src": "assets/seal.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" }
+  ]
+}
